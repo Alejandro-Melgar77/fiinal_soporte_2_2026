@@ -1,0 +1,15 @@
+# Python virtual environment & cache
+.venv/
+__pycache__/
+*.pyc
+
+# Node / Vite
+web/node_modules/
+web/dist/
+
+# Generated SQLite database (>100 MB GitHub limit; regenerate with etl_dw_elite_retail.py)
+DW_Elite_Retail_Reestructurado.db
+
+# OS / Editor
+.DS_Store
+Thumbs.db

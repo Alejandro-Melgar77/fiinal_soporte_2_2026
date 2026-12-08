@@ -1,0 +1,226 @@
+{
+  "kpis_global": {
+    "total_transacciones": 1000000.0,
+    "total_unidades": 10508971.0,
+    "ventas_totales": 8621562381.26,
+    "costo_total": 2174175652.59,
+    "margen_bruto": 6447386728.67,
+    "ticket_promedio": 8621.56,
+    "unidades_por_ticket": 10.51,
+    "transacciones_limpias": 35247.0,
+    "clientes_activos": 99996.0
+  },
+  "audit": [
+    {
+      "audit_id": 1,
+      "fecha_ejecucion": "2026-12-06 15:20:33",
+      "regla_calidad": "Venta de productos marcados como inactivos (is_active=0)",
+      "tabla_afectada": "dw.fact_ventas",
+      "registros_afectados": 106026,
+      "porcentaje_sobre_total": 10.6026,
+      "impacto_monetario": 930672816.45,
+      "severidad": "ALTA"
+    },
+    {
+      "audit_id": 2,
+      "fecha_ejecucion": "2026-12-06 15:20:33",
+      "regla_calidad": "Compras registradas antes de registration_date del cliente",
+      "tabla_afectada": "dw.fact_ventas",
+      "registros_afectados": 143804,
+      "porcentaje_sobre_total": 14.3804,
+      "impacto_monetario": 1238283309.33,
+      "severidad": "ALTA"
+    },
+    {
+      "audit_id": 3,
+      "fecha_ejecucion": "2026-12-06 15:20:33",
+      "regla_calidad": "Empleado registra venta en tienda distinta a la asignada",
+      "tabla_afectada": "dw.fact_ventas",
+      "registros_afectados": 949755,
+      "porcentaje_sobre_total": 94.9755,
+      "impacto_monetario": 8187963407.31,
+      "severidad": "CRÍTICA"
+    },
+    {
+      "audit_id": 4,
+      "fecha_ejecucion": "2026-12-06 15:20:33",
+      "regla_calidad": "Empleado registra venta antes de su hire_date",
+      "tabla_afectada": "dw.fact_ventas",
+      "registros_afectados": 82029,
+      "porcentaje_sobre_total": 8.2029,
+      "impacto_monetario": 706416127.58,
+      "severidad": "ALTA"
+    },
+    {
+      "audit_id": 5,
+      "fecha_ejecucion": "2026-12-06 15:20:33",
+      "regla_calidad": "Clientes con email duplicado en maestro",
+      "tabla_afectada": "dw.dim_cliente",
+      "registros_afectados": 23967,
+      "porcentaje_sobre_total": 23.967,
+      "impacto_monetario": 0.0,
+      "severidad": "MEDIA"
+    },
+    {
+      "audit_id": 6,
+      "fecha_ejecucion": "2026-12-06 15:20:33",
+      "regla_calidad": "Tiendas con manager_id huérfano (no existe en staff_records)",
+      "tabla_afectada": "dw.dim_tienda",
+      "registros_afectados": 20,
+      "porcentaje_sobre_total": 100.0,
+      "impacto_monetario": 0.0,
+      "severidad": "ALTA"
+    },
+    {
+      "audit_id": 7,
+      "fecha_ejecucion": "2026-12-06 15:20:33",
+      "regla_calidad": "Mes-Proveedor con compras superiores al credit_limit",
+      "tabla_afectada": "dw.fact_abastecimiento_mensual",
+      "registros_afectados": 1200,
+      "porcentaje_sobre_total": 100.0,
+      "impacto_monetario": 2142308464.59,
+      "severidad": "CRÍTICA"
+    },
+    {
+      "audit_id": 8,
+      "fecha_ejecucion": "2026-12-06 15:20:33",
+      "regla_calidad": "Transacciones 100% limpias (sin ninguna anomalía)",
+      "tabla_afectada": "dw.fact_ventas",
+      "registros_afectados": 35247,
+      "porcentaje_sobre_total": 3.5247,
+      "impacto_monetario": 303414518.52,
+      "severidad": "INFO"
+    }
+  ],
+  "estadistica": {
+    "anova_loyalty_tier": {
+      "F": 0.4761,
+      "p_value": 0.6989
+    },
+    "anova_store_type": {
+      "F": 0.1173,
+      "p_value": 0.8901
+    },
+    "corr_sqft_ventas": {
+      "r": -0.1927,
+      "p_value": 0.4157
+    },
+    "corr_sqft_productividad": {
+      "r": -0.8783,
+      "p_value": 0.0
+    },
+    "chi2_tier_payment": {
+      "chi2": 5.4324,
+      "p_value": 0.7951
+    }
+  },
+  "optimizacion": {
+    "success": true,
+    "presupuesto_mensual": 181181304.38,
+    "margen_mensual_actual": 537282227.39,
+    "margen_mensual_optimo": 544406111.36,
+    "mejora_margen_pct": 1.33,
+    "detalle_categorias": [
+      {
+        "category_name": "Electronics",
+        "department": "General",
+        "unidades_mes_actual": 94690.92,
+        "unidades_mes_optimo": 127832.74,
+        "delta_unidades_pct": 35.0,
+        "margen_mes_actual": 59200698.76,
+        "margen_mes_optimo": 79920943.32,
+        "margen_pct": 76.48
+      },
+      {
+        "category_name": "Home Appliances",
+        "department": "Home",
+        "unidades_mes_actual": 89411.42,
+        "unidades_mes_optimo": 120705.41,
+        "delta_unidades_pct": 35.0,
+        "margen_mes_actual": 57330191.32,
+        "margen_mes_optimo": 77395758.28,
+        "margen_pct": 76.58
+      },
+      {
+        "category_name": "Furniture",
+        "department": "Home",
+        "unidades_mes_actual": 88042.42,
+        "unidades_mes_optimo": 74836.05,
+        "delta_unidades_pct": -15.0,
+        "margen_mes_actual": 53592053.02,
+        "margen_mes_optimo": 45553245.07,
+        "margen_pct": 73.14
+      },
+      {
+        "category_name": "Clothing",
+        "department": "Lifestyle",
+        "unidades_mes_actual": 81443.83,
+        "unidades_mes_optimo": 70912.65,
+        "delta_unidades_pct": -12.93,
+        "margen_mes_actual": 51384638.79,
+        "margen_mes_optimo": 44740289.78,
+        "margen_pct": 75.85
+      },
+      {
+        "category_name": "Footwear",
+        "department": "Lifestyle",
+        "unidades_mes_actual": 87060.42,
+        "unidades_mes_optimo": 74001.35,
+        "delta_unidades_pct": -15.0,
+        "margen_mes_actual": 50931002.09,
+        "margen_mes_optimo": 43291351.78,
+        "margen_pct": 74.11
+      },
+      {
+        "category_name": "Toys",
+        "department": "Kids",
+        "unidades_mes_actual": 89295.17,
+        "unidades_mes_optimo": 120548.48,
+        "delta_unidades_pct": 35.0,
+        "margen_mes_actual": 56774852.48,
+        "margen_mes_optimo": 76646050.85,
+        "margen_pct": 75.99
+      },
+      {
+        "category_name": "Groceries",
+        "department": "Consumables",
+        "unidades_mes_actual": 80406.0,
+        "unidades_mes_optimo": 68345.1,
+        "delta_unidades_pct": -15.0,
+        "margen_mes_actual": 49253041.02,
+        "margen_mes_optimo": 41865084.87,
+        "margen_pct": 73.73
+      },
+      {
+        "category_name": "Beauty",
+        "department": "Personal Care",
+        "unidades_mes_actual": 87514.58,
+        "unidades_mes_optimo": 74387.4,
+        "delta_unidades_pct": -15.0,
+        "margen_mes_actual": 52442305.71,
+        "margen_mes_optimo": 44575959.85,
+        "margen_pct": 73.45
+      },
+      {
+        "category_name": "Automotive",
+        "department": "Industrial",
+        "unidades_mes_actual": 86525.58,
+        "unidades_mes_optimo": 73546.75,
+        "delta_unidades_pct": -15.0,
+        "margen_mes_actual": 52171940.22,
+        "margen_mes_optimo": 44346149.19,
+        "margen_pct": 74.6
+      },
+      {
+        "category_name": "Sports",
+        "department": "Lifestyle",
+        "unidades_mes_actual": 91357.25,
+        "unidades_mes_optimo": 77653.66,
+        "delta_unidades_pct": -15.0,
+        "margen_mes_actual": 54201503.98,
+        "margen_mes_optimo": 46071278.38,
+        "margen_pct": 73.64
+      }
+    ]
+  }
+}
